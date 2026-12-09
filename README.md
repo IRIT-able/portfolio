@@ -11,6 +11,14 @@ npm run build      # writes the static site to dist/
 npm run preview    # serves dist/ at http://localhost:4321
 ```
 
+## Deploy
+
+```bash
+./deploy.sh
+```
+
+This builds the site and rsyncs `dist/` to the Apache VM as the `deploy` user. The target is read from the git-ignored `.env.deploy` (`DEPLOY_TARGET=deploy@<vm-address>`). If you change `src/scripts/engine.js`, the CSP hash that the script prints changes too; update it in the VM's `/etc/apache2/sites-available/portfolio.conf`.
+
 ## Where to edit
 
 | What | Where |
