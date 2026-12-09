@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+import { timeline } from '../data/site.js';
+const years = [...new Set(timeline.map((t) => t.year))].sort((a, b) => b - a);
+const FILLS = ['b', 'n', 'e', 'k', 'c', 'n'];
+---
+<Base title="Timeline" description="Ian Russell's milestones, newest first: Security+, CYBERQUEST, CyberPatriot, the CyberLab rebuild, VulkanAI and more.">
+  <div class="page-head">
+    <h1>Timeline</h1>
+    <p>Newest first.</p>
+  </div>
+  <div class="grid auto">
+    {years.map((y, i) => (
+      <Tile fill={FILLS[i % FILLS.length]} size="w4" tag="section" aria-labelledby={`y-${y}`} class="tl-year" style="flex-direction:row;flex-wrap:wrap;gap:12px 32px">
+        <h2 id={`y-${y}`} class="big" style="flex:0 0 160px">{y}</h2>
+        <ul class="tl" style="flex:1 1 320px">
+          {timeline.filter((t) => t.year === y).map((t) => <li><span class="when">{t.when === String(y) ? '' : t.when}</span><span>{t.text}</span></li>)}
+        </ul>
+      </Tile>
+    ))}
+  </div>
+</Base>

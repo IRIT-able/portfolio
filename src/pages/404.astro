@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+---
+<Base title="Not found" description="This page doesn't exist.">
+  <div class="grid">
+    <Tile fill="f" size="w2 h2">
+      <span class="t-title accent">Error</span>
+      <div class="t-foot">
+        <div class="big" style="font-size:120px;color:var(--chart-text)">404</div>
+        <p style="font-size:18px;margin-top:12px">That page doesn’t exist.</p>
+        <p style="margin-top:16px"><a class="btn primary" href="/">Back home</a></p>
+      </div>
+    </Tile>
+  </div>
+</Base>

@@ -1,0 +1,6 @@
+---
+interface Props { fill?: string; size?: string; tag?: string; href?: string; name?: string; class?: string; [k: string]: any }
+const { fill: s = "n", size = '', tag, href, name, class: cls = '', ...rest } = Astro.props;
+const Tag = href ? 'a' : (tag || 'article');
+---
+<Tag class:list={['tile', size, cls]} data-slot={s} data-tile={name} href={href} {...rest}><slot /></Tag>

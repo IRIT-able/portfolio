@@ -1,0 +1,23 @@
+---
+import Tile from './Tile.astro';
+import Arrow from './Arrow.astro';
+import Num from './Num.astro';
+interface Props { p: any; fill: string; size?: string; showStat?: boolean }
+const { p, fill, size = '', showStat = false } = Astro.props;
+const href = p.slug ? `/projects/${p.slug}/` : p.href;
+const year = p.period ?? (p.year ? String(p.year) : '');
+---
+<Tile fill={fill} size={size} href={href} class="ptile" data-cats={p.cats.join('|')} tag="article">
+  <div class="t-head">
+    <div>
+      <span class="t-title">{year}{!p.slug && p.href ? ' · GitHub' : ''}</span>
+      <h2>{p.title}</h2>
+    </div>
+    {showStat && p.card && <div class="big md" style="text-align:right"><Num value={p.card.big} /><span class="unit" style="display:block;margin-top:6px">{p.card.unit}</span></div>}
+  </div>
+  <p>{p.summary}</p>
+  <div class="t-foot">
+    <span class="chips">{p.cats.slice(0, 2).map((c: string) => <span class="chip ghost">{c}</span>)}</span>
+    {href && <Arrow />}
+  </div>
+</Tile>

@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, otherProjects, CATEGORIES } from '../../data/site.js';
+// Colour slots cycle so neighbours differ; featured projects get 2×1 tiles.
+const FEAT = ['b', 'n', 'e', 'c', 'k', 'd', 'a', 'f', 'n'];
+const OTHER = ['n', 'k', 'd', 'c', 'n', 'k', 'a', 'n', 'k'];
+const sortedOther = [...otherProjects].sort((a, b) => b.year - a.year);
+---
+<Base title="Projects" description="Projects by Ian Russell across security, infrastructure, hardware, automotive, and software and AI: CyberLab, cp-linux-hardening, bluefire, openpilot, a homelab and more.">
+  <div class="page-head">
+    <h1>Projects</h1>
+    <p>Nine featured builds with their own pages, plus smaller tools and experiments. Filter by area.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter projects by category" hidden>
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    {CATEGORIES.map((c) => <button type="button" data-filter={c} aria-pressed="false">{c}</button>)}
+    <span id="filter-status" class="sr-only" aria-live="polite"></span>
+  </div>
+  <div class="grid" style="grid-auto-rows:minmax(232px,auto)">
+    {projects.map((p, i) => <ProjectCard p={p} fill={FEAT[i]} size="w2" showStat />)}
+    {sortedOther.map((p, i) => <ProjectCard p={p} fill={OTHER[i]} size={i === 0 ? 'w2' : ''} />)}
+  </div>
+</Base>

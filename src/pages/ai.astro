@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+---
+<Base title="How I work with AI" description="How Ian Russell uses AI agents like Claude and Claude Code: he sets the goals, makes the design and safety decisions, reviews the results and owns the outcome.">
+  <div class="page-head">
+    <h1>How I work with AI</h1>
+    <p>Agents do much of the hands-on work. I own the decisions and the result.</p>
+  </div>
+  <div class="grid auto">
+    <Tile fill="n" size="w3" class="prose" tag="section" aria-label="How I work with AI">
+      <p>I use AI agents (Claude and Claude Code) as part of how I build. On several recent projects, an agent did much of the hands-on configuration and coding while I set the goals, made the design and safety decisions, reviewed the results and owned the outcome.</p>
+      <p>Those projects include parts of <a href="/projects/homelab/">the homelab</a>, the Nextcloud drive-log app, <a href="/projects/openpilot-tesla/">the openpilot replay harness</a> and the headlight adapter design.</p>
+      <h2>Directing AI is a skill</h2>
+      <p>I treat directing AI well as a skill in its own right:</p>
+      <ul>
+        <li>writing precise specifications;</li>
+        <li>splitting work across specialist agents;</li>
+        <li>setting hard safety rules;</li>
+        <li>checking results against real data before trusting them.</li>
+      </ul>
+      <p>The AI health reports on my homelab are one example. They watch my infrastructure every day for less than a tenth of a cent per run.</p>
+    </Tile>
+    <Tile fill="b" tag="aside" aria-label="Homelab AI health report cost" style="min-height:232px">
+      <h2 class="t-title">Daily health report</h2>
+      <div class="t-foot"><div class="big"><span class="unit" style="margin:0">&lt;</span>0.1<span class="unit">¢</span></div><p class="t-sub">per run, written by an AI model from the cluster’s data</p></div>
+    </Tile>
+  </div>
+</Base>

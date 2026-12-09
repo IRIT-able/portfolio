@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import Tile from './Tile.astro';
+interface Props { photoKey: string; alt: string; size?: string; fill?: string; loading?: 'eager' | 'lazy'; href?: string; label?: string }
+const { photoKey, alt, size = 'w2 h2', fill = 'n', loading = 'lazy', href, label } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
+const match = Object.entries(files).find(([p]) => p.split('/').pop()!.replace(/\.[^.]+$/, '') === photoKey);
+---
+{match ? (
+  <Tile fill={fill} size={size} tag="figure" href={href} class="photo" name="photo">
+    <Image src={match[1].default} alt={alt} width={1200} widths={[480, 800, 1200]} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 100vw, 620px" loading={loading} />
+    {label && <figcaption><span>{label}</span></figcaption>}
+  </Tile>
+) : (
+  <Tile fill={fill} size={size} tag="figure" href={href} class="placeholder" name="photo">
+    <span class="todo">TODO: photo</span>
+    <figcaption class="t-sub">{alt}. Drop <code>{photoKey}.jpg</code> into <code>src/assets/photos/</code>.</figcaption>
+  </Tile>
+)}

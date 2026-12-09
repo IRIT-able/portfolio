@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tile from '../../components/Tile.astro';
+import StatTile from '../../components/StatTile.astro';
+import Photo from '../../components/Photo.astro';
+import { projects } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const STAT_FILLS = ['b', 'n', 'e', 'c'];
+const isTodo = (s: string) => s.startsWith('TODO');
+const units = p.tiles.reduce((n: number, t: any) => n + (t.w2 ? 2 : 1), 0);
+const photoSize = p.photos?.length === 1 ? 'w4 h2' : 'w2 h2';
+---
+<Base title={p.title} description={`${p.title}: ${p.summary}`}>
+  <div class="page-head">
+    <a class="crumb" href="/projects/"><span aria-hidden="true">←</span> All projects</a>
+    <h1>{p.title}</h1>
+    <p>{p.subtitle}</p>
+  </div>
+  <div class="grid">
+    <Tile fill="f" size={units >= 4 ? "w2 h2" : "w2"} class="summary" name="summary" tag="section" aria-label="Summary">
+      <span class="t-title accent">{isTodo(p.period) ? <span class="todo">{p.period}</span> : p.period}</span>
+      <p style="font-size:19px;line-height:1.4;margin-top:12px;letter-spacing:-.01em">{p.summary}</p>
+      {units >= 4 && <p class="t-sub" style="font-size:15px;margin-top:auto;padding-top:16px"><span style="text-transform:uppercase;font-size:12px;letter-spacing:.02em;display:block">My role</span>{p.role}</p>}
+      <div class:list={['chips', { 't-foot': units < 4 }]} style="padding-top:12px">{p.cats.map((c: string) => <span class="chip ghost">{c}</span>)}</div>
+    </Tile>
+    {p.tiles.map((t: any, i: number) => <StatTile t={t} fill={STAT_FILLS[i % STAT_FILLS.length]} />)}
+  </div>
+  <div class="grid auto">
+    <Tile fill="n" size="w3" class="prose" tag="section" aria-label="Details">
+      {p.body.map((s: any) => (
+        <>
+          <h2>{s.h}</h2>
+          {s.p?.map((t: string) => <p set:html={t} />)}
+          {s.ul && <ul>{s.ul.map((t: string) => <li set:html={t} />)}</ul>}
+        </>
+      ))}
+    </Tile>
+    <Tile fill="k" tag="aside" aria-label="Project facts" style="align-self:start">
+      <h2 class="t-title accent">Facts</h2>
+      <ul class="facts">
+        <li><span class="label">My role</span>{p.role}</li>
+        <li><span class="label">When</span>{isTodo(p.period) ? <span class="todo">{p.period}</span> : p.period}</li>
+        <li><span class="label">Built with</span>{p.stack.join(', ')}</li>
+        {p.links.length > 0 && <li><span class="label">Code</span>{p.links.map((l: any, i: number) => <>{i > 0 && <br />}<a href={l.href}>{l.label}</a></>)}</li>}
+      </ul>
+    </Tile>
+  </div>
+  {p.photos && (
+    <div class="grid">
+      {p.photos.map((ph: any, i: number) => <Photo photoKey={ph.key} alt={ph.alt} size={photoSize} fill={i % 2 ? 'k' : 'n'} label={undefined} />)}
+    </div>
+  )}
+</Base>

@@ -1,0 +1,7 @@
+---
+// Renders a number in its FINAL state; motion.js counts up to data-count.
+interface Props { value: number; dec?: number; display?: string }
+const { value, dec = 0, display } = Astro.props;
+const text = display ?? (dec ? value.toFixed(dec) : String(value));
+---
+{display ? <span>{text}</span> : <span class="num" data-count={value} data-dec={dec}>{text}</span>}

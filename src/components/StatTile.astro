@@ -1,0 +1,76 @@
+---
+// Renders one data tile from a `tiles` entry in src/data/site.js (number | dots | bars | gauge | list).
+import Tile from './Tile.astro';
+import Num from './Num.astro';
+interface Props { t: any; fill: string }
+const { t, fill } = Astro.props;
+const size = t.w2 ? 'w2' : '';
+// Tick gauge geometry (viewBox 0 0 320 168, centre 160,160)
+const TICKS = 44;
+const ticks = Array.from({ length: TICKS }, (_, i) => {
+  const a = Math.PI - (i / (TICKS - 1)) * Math.PI;
+  const c = Math.cos(a), s = Math.sin(a);
+  return { x1: 160 + 96 * c, y1: 160 - 96 * s, x2: 160 + 148 * c, y2: 160 - 148 * s, on: t.kind === 'gauge' && i < Math.round((Math.min(t.value, t.max) / t.max) * TICKS) };
+});
+---
+<Tile fill={fill} size={size} name={t.kind}>
+  {t.kind === 'number' && (
+    <>
+      <div class="t-head"><div><h2 class="t-title accent">{t.title}</h2></div></div>
+      <div class="t-foot">
+        <div class="big">{t.prefix && <span class="unit" style="margin:0 .06em 0 0">{t.prefix}</span>}<Num value={t.value} dec={t.dec} display={t.display} />{t.unit && <span class="unit">{t.unit}</span>}</div>
+        {t.sub && <p class="t-sub">{t.sub}</p>}
+      </div>
+    </>
+  )}
+  {t.kind === 'dots' && (
+    <>
+      <div class="t-head">
+        <div><h2 class="t-title accent">{t.title}</h2>{t.sub && <p class="t-sub">{t.sub}</p>}</div>
+        <div class="big md"><Num value={t.filled} />{t.count !== t.filled && <span class="unit">/ {t.count}</span>}</div>
+      </div>
+      <div class="dots" style={`grid-template-columns:repeat(${t.cols},minmax(0,1fr));${t.count === t.cols ? 'max-width:100%' : ''}`} role="img" aria-label={`${t.filled} of ${t.count}`}>
+        {Array.from({ length: t.count }, (_, i) => <span class:list={['dot', { off: i >= t.filled }]}></span>)}
+      </div>
+    </>
+  )}
+  {t.kind === 'gauge' && (
+    <>
+      <div class="t-head">
+        <div><h2 class="t-title accent">{t.title}</h2>{t.sub && <p class="t-sub">{t.sub}</p>}</div>
+        <div class="big md"><Num value={t.value} /><span class="unit">/ {t.max}</span></div>
+      </div>
+      <svg class="gauge" viewBox="0 0 320 168" role="img" aria-label={`${t.value} of ${t.max}`}>
+        {ticks.map((k) => <line x1={k.x1.toFixed(1)} y1={k.y1.toFixed(1)} x2={k.x2.toFixed(1)} y2={k.y2.toFixed(1)} class={k.on ? 'on' : undefined} />)}
+      </svg>
+    </>
+  )}
+  {t.kind === 'bars' && (
+    <>
+      <div class="t-head"><div><h2 class="t-title accent">{t.title}</h2>{t.sub && <p class="t-sub">{t.sub}</p>}</div></div>
+      <div class="gwrap">
+        {t.groups.map((g: any) => (
+          <div class="ggroup" role="img" aria-label={`${g.label}: ${g.bars.map((b: any) => `${b.label} ${b.value}`).join(', ')}`}>
+            <div class="gbars">
+              {g.bars.map((b: any) => (
+                <div class="gbar">
+                  <div class="gtrack"><div class:list={['gfill', { before: b.before }]} style={`height:${b.value}%`}>{b.value}</div></div>
+                  <span class="glabel">{b.label}</span>
+                </div>
+              ))}
+            </div>
+            <span class="ggroup-label">{g.label}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  )}
+  {t.kind === 'list' && (
+    <>
+      <div class="t-head"><div><h2 class="t-title accent">{t.title}</h2>{t.sub && <p class="t-sub">{t.sub}</p>}</div></div>
+      <ul class="kv">
+        {t.rows.map(([k, v]: [string, string]) => <li><span class="k">{k}</span>{v && <span class="v">{v}</span>}</li>)}
+      </ul>
+    </>
+  )}
+</Tile>

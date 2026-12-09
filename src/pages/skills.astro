@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+import { skills } from '../data/site.js';
+const FILLS = ['b', 'n', 'k', 'c', 'e', 'n', 'k', 'd', 'a', 'n', 'k', 'c'];
+const wide = new Set(['Security', 'Hardware and fabrication', 'Virtualization and storage', 'Networking']);
+---
+<Base title="Skills" description="Ian Russell's skills: security hardening, Proxmox and ZFS, networking, Python, Bash, Go, local AI, Ansible automation, embedded hardware and fabrication.">
+  <div class="page-head">
+    <h1>Skills</h1>
+    <p>Tools and techniques I use, grouped by area.</p>
+  </div>
+  <div class="grid auto">
+    {skills.map((g, i) => (
+      <Tile fill={FILLS[i]} size={wide.has(g.group) ? 'w2' : ''} tag="section" aria-labelledby={`sk-${i}`}>
+        <h2 class="t-title accent" id={`sk-${i}`}>{g.group}</h2>
+        <ul class="skill-list">{g.items.map((s) => <li>{s}</li>)}</ul>
+      </Tile>
+    ))}
+  </div>
+</Base>

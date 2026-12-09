@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+import Num from '../components/Num.astro';
+import { experience as X } from '../data/site.js';
+---
+<Base title="Experience" description="Ian Russell's work, competitions, certifications and awards: CompTIA Security+, Lockheed Martin CYBERQUEST 2nd place, CyberPatriot captain, Code Coach and VulkanAI system administrator.">
+  <div class="page-head">
+    <h1>Experience</h1>
+    <p>Certifications, competitions, work and awards.</p>
+  </div>
+  <div class="grid">
+    <Tile fill="a" name="cert">
+      <h2 class="t-title">Certification</h2>
+      <div class="t-foot"><div class="big md">Security+</div><p class="t-sub">CompTIA · {X.certs[0].when}</p></div>
+    </Tile>
+    <Tile fill="n" name="cyberquest">
+      <h2 class="t-title accent">CYBERQUEST 2026</h2>
+      <div class="t-foot"><div class="big"><Num value={2} /><span class="unit">nd place</span></div><p class="t-sub">Lockheed Martin · team lead</p></div>
+    </Tile>
+    <Tile fill="k" size="w2 h2" name="cyberpatriot" tag="section" aria-labelledby="cp-h">
+      <div class="t-head">
+        <div><h2 class="t-title accent" id="cp-h">CyberPatriot · Air Force Association</h2><p class="t-sub">{X.cyberpatriot.role}</p></div>
+      </div>
+      <ul class="kv">{X.cyberpatriot.rows.map(([k, v]) => <li><span class="k">{k}</span><span class="v">{v}</span></li>)}</ul>
+      <div style="padding-top:16px">{X.cyberpatriot.text.map((t) => <p style="font-size:15px;line-height:1.5;margin-top:8px">{t}</p>)}</div>
+    </Tile>
+    <Tile fill="e" size="w2" name="cq-text">
+      <h2 class="t-title">What CYBERQUEST covered</h2>
+      <p class="t-foot" style="font-size:16px;line-height:1.5">{X.competitions[0].text}</p>
+    </Tile>
+  </div>
+
+  <div class="grid auto">
+    {X.work.map((w, i) => (
+      <Tile fill={['n', 'k', 'n', 'k'][i]} size="w2" tag="section" aria-label={`${w.title}, ${w.org}`}>
+        <span class="t-title accent">{w.when}</span>
+        <h2 style="font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin-top:8px">{w.title}</h2>
+        <p class="t-sub" style="font-size:15px">{w.href ? <a href={w.href}>{w.org}</a> : w.org}</p>
+        <ul class="kv" style="margin-top:10px">{w.points.map((pt) => <li style="display:block;font-size:15px">{pt}</li>)}</ul>
+      </Tile>
+    ))}
+    <Tile fill="b" size="w2" tag="section" aria-labelledby="intern-h">
+      <span class="t-title">Internship · {X.internship.when}</span>
+      <h2 id="intern-h" style="font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.15;margin-top:8px">{X.internship.title}</h2>
+      <p class="t-sub" style="font-size:15px">{X.internship.where}</p>
+      <p style="margin-top:10px;font-size:15px">{X.internship.text}</p>
+      <p class="t-foot" style="padding-top:12px"><a class="chip" href={X.internship.href}>Internship profile</a></p>
+    </Tile>
+    <Tile fill="c" size="w2" tag="section" aria-labelledby="awards-h">
+      <h2 class="t-title" id="awards-h">Awards</h2>
+      <ul class="kv">{X.awards.map(([k, v]) => <li><span style="font-weight:500">{k}</span><span class="k" style="text-align:right">{v}</span></li>)}</ul>
+    </Tile>
+    <Tile fill="n" size="w2" tag="section" aria-labelledby="course-h">
+      <h2 class="t-title accent" id="course-h">Coursework labs</h2>
+      <p class="t-sub">Advanced and AP Cybersecurity and networking</p>
+      <ul class="kv">{X.coursework.map((t) => <li style="display:block;font-size:15px">{t}</li>)}</ul>
+    </Tile>
+    <Tile fill="k" size="w2" tag="section" aria-labelledby="comm-h">
+      <h2 class="t-title accent" id="comm-h">Community</h2>
+      <ul class="kv">{X.community.map((t) => <li style="display:block;font-size:15px">{t}</li>)}</ul>
+    </Tile>
+    <Tile fill="d" size="w4" tag="section" aria-labelledby="early-h">
+      <h2 class="t-title" id="early-h">Before all this</h2>
+      <ul class="kv" style="columns:2 320px;column-gap:32px">{X.early.map((t) => <li style="display:block;font-size:15px;break-inside:avoid">{t}</li>)}</ul>
+    </Tile>
+  </div>
+</Base>
