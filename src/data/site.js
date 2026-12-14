@@ -212,6 +212,7 @@ export const projects = [
       { kind: 'number', title: 'CPU threads', value: 80, sub: 'Six Xeon processors, three nodes' },
       { kind: 'number', title: 'Memory', value: 448, unit: 'GB', sub: 'Total across the cluster' },
     ],
+    photos: [{ key: 'homelab', alt: 'The homelab rack: an HP ProLiant DL380 G6 above two Dell PowerEdge R720 servers, with a network switch below' }],
     body: [
       { h: 'What it is', p: [
         'This is a personal project, not a repo. I run a three-node Proxmox VE cluster at home on used enterprise servers: two Dell PowerEdge machines and an HP ProLiant. It hosts my business website, this portfolio, my personal cloud storage, media services and home automation.',
