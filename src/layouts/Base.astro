@@ -83,7 +83,7 @@ const palettes = [
   <footer class="footer">
     <span>© {new Date().getFullYear()} {person.name} · {person.location}</span>
     <ul>
-      <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
+      <li><Fragment set:html={'<!--email_off-->'} /><a href={`mailto:${person.email}`}>{person.email}</a><Fragment set:html={'<!--/email_off-->'} /></li>
       <li><a href={person.github} rel="me">GitHub</a></li>
       <li><a href={person.business}>Ian Russell IT</a></li>
     </ul>
