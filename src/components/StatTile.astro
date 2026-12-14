@@ -4,7 +4,7 @@ import Tile from './Tile.astro';
 import Num from './Num.astro';
 interface Props { t: any; fill: string }
 const { t, fill } = Astro.props;
-const size = t.w2 ? 'w2' : '';
+const size = t.w4 ? 'w4' : t.w2 ? 'w2' : '';
 // Tick gauge geometry (viewBox 0 0 320 168, centre 160,160)
 const TICKS = 44;
 const ticks = Array.from({ length: TICKS }, (_, i) => {

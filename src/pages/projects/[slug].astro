@@ -11,8 +11,14 @@ export function getStaticPaths() {
 const { p } = Astro.props;
 const STAT_FILLS = ['b', 'n', 'e', 'c'];
 const isTodo = (s: string) => s.startsWith('TODO');
-const units = p.tiles.reduce((n: number, t: any) => n + (t.w2 ? 2 : 1), 0);
-const photoSize = p.photos?.length === 1 ? 'w4 h2' : 'w2 h2';
+const units = p.tiles.reduce((n: number, t: any) => n + (t.w4 ? 4 : t.w2 ? 2 : 1), 0);
+const photos = p.photos ?? [];
+const lead = photos[0];
+
+const rest = photos.slice(1);
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
+const leadImg = lead && Object.entries(files).find(([f]) => f.split('/').pop()!.replace(/\.[^.]+$/, '') === lead.key)?.[1].default;
+const leadSize = leadImg && leadImg.height > leadImg.width ? 'w1 h2 lead' : 'w2 h2 lead';
 ---
 <Base title={p.title} description={`${p.title}: ${p.summary}`}>
   <div class="page-head">
@@ -21,16 +27,17 @@ const photoSize = p.photos?.length === 1 ? 'w4 h2' : 'w2 h2';
     <p>{p.subtitle}</p>
   </div>
   <div class="grid">
-    <Tile fill="f" size={units >= 4 ? "w2 h2" : "w2"} class="summary" name="summary" tag="section" aria-label="Summary">
+    <Tile fill="f" size={units >= 4 || photos.length ? "w2 h2" : "w2"} class="summary" name="summary" tag="section" aria-label="Summary">
       <span class="t-title accent">{isTodo(p.period) ? <span class="todo">{p.period}</span> : p.period}</span>
       <p style="font-size:19px;line-height:1.4;margin-top:12px;letter-spacing:-.01em">{p.summary}</p>
-      {units >= 4 && <p class="t-sub" style="font-size:15px;margin-top:auto;padding-top:16px"><span style="text-transform:uppercase;font-size:12px;letter-spacing:.02em;display:block">My role</span>{p.role}</p>}
-      <div class:list={['chips', { 't-foot': units < 4 }]} style="padding-top:12px">{p.cats.map((c: string) => <span class="chip ghost">{c}</span>)}</div>
+      {(units >= 4 || photos.length > 0) && <p class="t-sub" style="font-size:15px;margin-top:auto;padding-top:16px"><span style="text-transform:uppercase;font-size:12px;letter-spacing:.02em;display:block">My role</span>{p.role}</p>}
+      <div class:list={['chips', { 't-foot': units < 4 && !photos.length }]} style="padding-top:12px">{p.cats.map((c: string) => <span class="chip ghost">{c}</span>)}</div>
     </Tile>
+    {lead && <Photo photoKey={lead.key} alt={lead.alt} size={leadSize} fill="n" loading="eager" />}
     {p.tiles.map((t: any, i: number) => <StatTile t={t} fill={STAT_FILLS[i % STAT_FILLS.length]} />)}
   </div>
   <div class="grid auto">
-    <Tile fill="n" size="w3" class="prose" tag="section" aria-label="Details">
+    <Tile fill="n" size={rest.length ? "w2" : "w3"} class="prose" tag="section" aria-label="Details">
       {p.body.map((s: any) => (
         <>
           <h2>{s.h}</h2>
@@ -39,7 +46,9 @@ const photoSize = p.photos?.length === 1 ? 'w4 h2' : 'w2 h2';
         </>
       ))}
     </Tile>
-    <Tile fill="k" tag="aside" aria-label="Project facts" style="align-self:start">
+    <div class:list={['side', rest.length ? 'w2' : null]}>
+    {rest.map((ph: any, i: number) => <Photo photoKey={ph.key} alt={ph.alt} size="tall" fill={i % 2 ? 'k' : 'n'} loading="eager" />)}
+    <Tile fill="k" tag="aside" aria-label="Project facts">
       <h2 class="t-title accent">Facts</h2>
       <ul class="facts">
         <li><span class="label">My role</span>{p.role}</li>
@@ -48,10 +57,6 @@ const photoSize = p.photos?.length === 1 ? 'w4 h2' : 'w2 h2';
         {p.links.length > 0 && <li><span class="label">Code</span>{p.links.map((l: any, i: number) => <>{i > 0 && <br />}<a href={l.href}>{l.label}</a></>)}</li>}
       </ul>
     </Tile>
-  </div>
-  {p.photos && (
-    <div class="grid">
-      {p.photos.map((ph: any, i: number) => <Photo photoKey={ph.key} alt={ph.alt} size={photoSize} fill={i % 2 ? 'k' : 'n'} label={undefined} />)}
     </div>
-  )}
+  </div>
 </Base>

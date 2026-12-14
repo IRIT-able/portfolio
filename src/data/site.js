@@ -208,11 +208,11 @@ export const projects = [
     links: [],
     card: { big: 3, unit: 'nodes' },
     tiles: [
-      { kind: 'list', w2: true, title: 'Hardware', rows: [['Dell PowerEdge × 2', 'Dual Xeon E5-2650 v2'], ['HP ProLiant DL380 G6', 'Dual Xeon E5620'], ['Storage', 'About 33 TB, hardware RAID'], ['Running', '44 VMs, 3 containers']] },
+      { kind: 'list', w4: true, title: 'Hardware', rows: [['Dell PowerEdge × 2', 'Dual Xeon E5-2650 v2'], ['HP ProLiant DL380 G6', 'Dual Xeon E5620'], ['Storage', 'About 33 TB, hardware RAID'], ['Running', '44 VMs, 3 containers']] },
       { kind: 'number', title: 'CPU threads', value: 80, sub: 'Six Xeon processors, three nodes' },
       { kind: 'number', title: 'Memory', value: 448, unit: 'GB', sub: 'Total across the cluster' },
     ],
-    photos: [{ key: 'homelab', alt: 'The homelab rack: an HP ProLiant DL380 G6 above two Dell PowerEdge R720 servers, with a network switch below' }],
+    photos: [{ key: 'homelab', alt: 'The homelab rack: a Netgear switch and patch panel at the top, a monitor and keyboard shelf, then an HP ProLiant DL380 G6 above two Dell PowerEdge R720 servers and a second switch' }],
     body: [
       { h: 'What it is', p: [
         'This is a personal project, not a repo. I run a three-node Proxmox VE cluster at home on used enterprise servers: two Dell PowerEdge machines and an HP ProLiant. It hosts my business website, this portfolio, my personal cloud storage, media services and home automation.',

@@ -212,3 +212,10 @@ a.tile:hover .arrow svg, a.tile:focus-visible .arrow svg { transform: rotate(45d
 }
 @media (max-width: 640px) { .grid:not(.auto) .tile.summary { min-height: 0; } }
 @media (max-width: 640px) { .grid:not(.auto) .tile.photo.w4 { min-height: 0; } .photo.w4 img { height: auto; display: block; } }
+
+.side { display: flex; flex-direction: column; gap: 20px; align-self: start; min-width: 0; }
+.tile.photo.tall { min-height: 0; }
+.photo.tall img { height: auto; display: block; }
+@media (max-width: 640px) { .side { gap: 14px; order: -1; } }
+.tile.placeholder.tall { min-height: 260px; }
+@media (max-width: 640px) { .grid:not(.auto) .tile.photo.lead { min-height: 0; } .photo.lead img { height: auto; display: block; } }
