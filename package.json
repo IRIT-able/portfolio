@@ -6,9 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "csp-hash": "node scripts/csp-hash.mjs",
-    "prebuild": "node scripts/fetch-fonts.mjs",
-    "predev": "node scripts/fetch-fonts.mjs"
+    "csp-hash": "node scripts/csp-hash.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

@@ -38,7 +38,7 @@ export const projects = [
       { kind: 'number', title: 'Design team', value: 8, unit: 'students', sub: 'I led the build' },
       { kind: 'number', title: 'Roles', value: 3, sub: 'Admin, Teacher and Student' },
     ],
-    photos: [{ key: 'cyberlab', alt: 'The CyberLab classroom with its student stations' }],
+    photos: [{ key: 'cyberlab-panel', alt: 'The CyberLab Admin Panel class page, rendered from the project’s templates with sample students: lab controls, bulk VM deployment and each student’s VM status' }],
     body: [
       { h: 'Why it exists', p: [
         'After three teachers left, my school’s cyberlab shut down. I wrote the plan to bring it back, won administration approval and led an eight-student design team to build it.',
@@ -146,7 +146,7 @@ export const projects = [
       { kind: 'dots', title: 'StarPilot port', count: 7, filled: 3, cols: 7, sub: '3 of 7 readiness criteria met' },
       { kind: 'number', title: 'Forks', value: 4, sub: 'openpilot, opendbc, StarPilot, bogpilot' },
     ],
-    photos: [{ key: 'car', alt: 'The 2014 Tesla Model S' }],
+    photos: [{ key: 'car', alt: 'The 2014 Model S in the garage with the frunk open and the front trim removed' }],
     body: [
       { h: 'The car', p: [
         'My daily driver is a 2014 Tesla Model S that shipped with no driver assistance. I added lane keeping and adaptive cruise with a comma 3X running openpilot, a retrofit Bosch radar and a pedal interceptor.',
@@ -198,31 +198,40 @@ export const projects = [
   {
     slug: 'homelab',
     title: 'Homelab',
-    subtitle: 'Three-node Proxmox VE cluster',
+    subtitle: 'Personal project: a three-node Proxmox VE cluster',
     period: 'Ongoing',
     year: 2026,
     cats: ['Infrastructure', 'Security'],
-    summary: 'A three-node Proxmox cluster on enterprise-style hardware that hosts my business website, personal cloud, media and home automation.',
-    role: 'Builder and sole operator',
-    stack: ['Proxmox VE', 'LXC', 'ZFS', 'NFS', 'Reverse proxies', 'VPN', 'Ansible'],
-    links: [{ label: 'Servers (Ansible, 2023) on GitHub', href: gh('Servers') }],
+    summary: 'A personal three-node Proxmox cluster on used enterprise servers. It hosts my business website, this portfolio, my personal cloud, media and home automation, and it is where I learn infrastructure by running it.',
+    role: 'Personal project: builder and sole operator',
+    stack: ['Proxmox VE', 'KVM and LXC', 'Cloud-init', 'ZFS', 'Hardware RAID', 'NFS', 'Apache', 'Reverse proxies', 'VPN', 'Ansible'],
+    links: [],
     card: { big: 3, unit: 'nodes' },
     tiles: [
-      { kind: 'number', title: 'Cluster', value: 3, unit: 'nodes', sub: 'Proxmox VE' },
-      { kind: 'number', title: 'AI health report', value: 0.1, dec: 1, prefix: '<', unit: '¢ per run', sub: 'Written daily from the cluster’s own data' },
+      { kind: 'list', w2: true, title: 'Hardware', rows: [['Dell PowerEdge × 2', 'Dual Xeon E5-2650 v2'], ['HP ProLiant DL380 G6', 'Dual Xeon E5620'], ['Storage', 'About 33 TB, hardware RAID'], ['Running', '44 VMs, 3 containers']] },
+      { kind: 'number', title: 'CPU threads', value: 80, sub: 'Six Xeon processors, three nodes' },
+      { kind: 'number', title: 'Memory', value: 448, unit: 'GB', sub: 'Total across the cluster' },
     ],
     body: [
-      { h: 'What it is', p: ['I run a three-node Proxmox VE cluster at home on enterprise-style hardware. It hosts my business website, my personal cloud storage, media services and home automation.'] },
+      { h: 'What it is', p: [
+        'This is a personal project, not a repo. I run a three-node Proxmox VE cluster at home on used enterprise servers: two Dell PowerEdge machines and an HP ProLiant. It hosts my business website, this portfolio, my personal cloud storage, media services and home automation.',
+        'New machines start from cloud-init templates, so a fresh Debian server is a clone and a few settings away.',
+      ] },
       { h: 'Skills I built running it', ul: [
-        '<strong>Virtualization:</strong> Proxmox clustering, VMs and LXC containers, templates.',
-        '<strong>Storage:</strong> ZFS, RAID, NFS.',
+        '<strong>Virtualization:</strong> Proxmox clustering, VMs and LXC containers, templates, moving guests between nodes.',
+        '<strong>Storage:</strong> ZFS, hardware RAID, NFS.',
         '<strong>Networking:</strong> network segmentation, firewalling at the host and router level, reverse proxies with TLS for every service, and VPN remote access, including for networks that block UDP.',
-        '<strong>Security:</strong> SSH key-only access and out-of-band server management.',
+        '<strong>Security:</strong> SSH key-only access, per-host firewalls that only accept traffic from the proxy, security headers and out-of-band server management.',
         '<strong>Operations:</strong> unattended security updates, rolling upgrades, nightly backups with off-site copies.',
       ] },
+      { h: 'What it taught me', ul: [
+        '<strong>A backup only counts if you can restore from it.</strong> When a node lost power in November 2026 and took my website down, the fix was rebuilding from a template and restoring, not the backup job itself.',
+        '<strong>Where a machine runs decides what protects it.</strong> My off-site copies come from one node’s local storage, so when I set up this portfolio’s server I placed it on that node to make sure it was covered.',
+        '<strong>Firewall rules tied to an address break when the address changes.</strong> Rules that allow one IP need a DHCP reservation behind them, or the device quietly gets locked out.',
+        '<strong>Automation can change things you didn’t touch.</strong> After a server moved between nodes, cloud-init regenerated its SSH host keys. A “host key changed” warning deserves a check through the hypervisor console before you trust the new key, not a click-through.',
+      ] },
       { h: 'Monitoring with AI', p: ['Every day an AI model writes a health report from the cluster’s own data: backups, disk health, storage use, pending reboots, failed services and login failures. Each run costs under a tenth of a cent.'] },
-      { h: 'Incident recovery', p: ['In November 2026 a node lost power and took my website down. I traced the cause, rebuilt the site on another node from a template, added it to backups and verified it was back online.'] },
-      { h: 'Earlier', p: ['Before the cluster, I wrote Ansible playbooks for fleet updates and service deployment (<a href="https://github.com/IRIT-able/Servers">Servers</a>, 2023).'] },
+      { h: 'Earlier', p: ['Before the cluster, I wrote Ansible playbooks for fleet updates and service deployment in 2023.'] },
     ],
   },
   {

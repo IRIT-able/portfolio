@@ -1,15 +1,14 @@
 /* Bento Grid (widget tiles) — see ~/.claude/skills/bento-grid. Palette vars are set by the inline engine in Base.astro. */
-@font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Satoshi'; src: url('/fonts/satoshi-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+/* Plus Jakarta Sans (variable, Latin subset), SIL Open Font License: public/fonts/PlusJakartaSans-OFL.txt */
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('/fonts/plus-jakarta-sans.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--g2, #000); color-scheme: dark; scroll-padding-top: 16px; }
 html[data-mode='light'] { color-scheme: light; }
 body {
-  font-family: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--fg); background: linear-gradient(180deg, var(--g1), var(--g2)) fixed;
-  min-height: 100vh; -webkit-font-smoothing: antialiased; line-height: 1.55; font-size: 16px;
+  min-height: 100vh; -webkit-font-smoothing: antialiased; line-height: 1.55; font-size: 16px; word-spacing: .06em;
 }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
@@ -42,7 +41,7 @@ html[data-mode='dark'] .i-sun, html[data-mode='light'] .i-moon { display: none; 
 
 /* ---------- Page heading ---------- */
 .page-head { max-width: 1240px; margin: 0 auto; padding: 18px 24px 22px; }
-.page-head h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 500; letter-spacing: -.035em; line-height: 1; }
+.page-head h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 500; letter-spacing: -.025em; line-height: 1; }
 .page-head p { color: var(--fgm); margin-top: 10px; max-width: 62ch; font-size: 17px; }
 .crumb { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--fgm); text-decoration: none; margin-bottom: 14px; font-weight: 500; }
 .crumb:hover { color: var(--fg); }
@@ -102,7 +101,7 @@ html[data-mode='dark'] .i-sun, html[data-mode='light'] .i-moon { display: none; 
 a.tile:hover .arrow svg, a.tile:focus-visible .arrow svg { transform: rotate(45deg); transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
 
 /* ---------- Intro tile ---------- */
-.intro h1 { font-size: clamp(28px, 2.7vw, 36px); font-weight: 500; letter-spacing: -.035em; line-height: 1.02; color: var(--chart-text); margin: 12px 0 12px; }
+.intro h1 { font-size: clamp(28px, 2.7vw, 36px); font-weight: 500; letter-spacing: -.02em; line-height: 1.02; color: var(--chart-text); margin: 12px 0 12px; }
 .intro p { font-size: 15px; line-height: 1.5; max-width: 60ch; }
 .intro p + p { margin-top: 8px; }
 .intro p + p { color: var(--muted); }
@@ -212,3 +211,4 @@ a.tile:hover .arrow svg, a.tile:focus-visible .arrow svg { transform: rotate(45d
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 @media (max-width: 640px) { .grid:not(.auto) .tile.summary { min-height: 0; } }
+@media (max-width: 640px) { .grid:not(.auto) .tile.photo.w4 { min-height: 0; } .photo.w4 img { height: auto; display: block; } }

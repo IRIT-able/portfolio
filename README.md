@@ -1,6 +1,6 @@
 # portfolio.ianrussellit.com
 
-Ian Russell's portfolio. A static Astro site that uses the bento-grid widget-tile design (Cobalt palette by default, with five palettes and light and dark mode). It has no server code and no database, and it loads nothing from third parties. Fonts (Satoshi) and anime.js are bundled locally. The Satoshi font files are kept out of git for licensing reasons; `npm run build` and `npm run dev` download them from Fontshare once (into `public/fonts/`) if they're missing.
+Ian Russell's portfolio. A static Astro site that uses the bento-grid widget-tile design (Cobalt palette by default, with five palettes and light and dark mode). It has no server code and no database, and it loads nothing from third parties. The font (Plus Jakarta Sans, SIL Open Font License) and anime.js are bundled locally; the font file and its license are in `public/fonts/`.
 
 ## Preview locally
 
@@ -25,13 +25,12 @@ This builds the site and rsyncs `dist/` to the Apache VM as the `deploy` user. T
 | --- | --- |
 | All text, numbers, projects, timeline and skills | `src/data/site.js` (the single source of truth) |
 | Photos | Put `<key>.jpg` (or .png or .webp) in `src/assets/photos/` and rebuild. Keys: `cyberlab`, `car`, `drones`, `flight-controller`, `pcb`. Each placeholder tile turns into the photo automatically. |
-| Resume | Put `resume.pdf` in `public/` and rebuild. The "Resume · TODO" button on the home page becomes a download link. |
+| Resume | Replace `public/resume.pdf` and rebuild. Keep the home address and personal phone number off it. |
 | Colors, type, layout | `src/styles/global.css`, `src/scripts/engine.js` (palettes) |
 | Animation | `src/scripts/motion.js` (anime.js v4; turned off when the visitor prefers reduced motion) |
 
 ## TODO
 
-- [ ] `public/resume.pdf`. Drive has a `Resume.docx` (last edited Aug 2026) that could be exported to PDF once it's up to date.
 - [ ] Photos: `cyberlab`, `car`, `drones`, `flight-controller`, `pcb`
 - [ ] FPV drones: the years those builds happened. The project page shows "TODO: years", and the drones aren't on the timeline yet.
 - [ ] Optional: years for the openpilot retrofit start and the homelab build, so they can go on the timeline

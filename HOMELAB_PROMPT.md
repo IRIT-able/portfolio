@@ -9,7 +9,7 @@ I want to host my static portfolio site, **portfolio.ianrussellit.com**, on a ne
 ## The site
 
 - An Astro static build: plain HTML, CSS, JS, fonts and images. It has no server-side code, no database and no runtime dependencies. The full build is about 1 MB.
-- The source is at `/root/sites/portfolio` on the build machine. Build it with `npm ci && npm run build`. The first build downloads the Satoshi font files from Fontshare into `public/fonts/`, so the build machine needs internet access; visitors' browsers never contact Fontshare. The output goes to `dist/`, and `dist/` is the web root.
+- The source is at `/root/sites/portfolio` on the build machine. Build it with `npm ci && npm run build`. The output goes to `dist/`, and `dist/` is the web root.
 - `dist/404.html` is the custom 404 page. Every page is a folder with an `index.html` (trailing-slash URLs, for example `/projects/cyberlab/`).
 - Hashed, cache-safe assets live in `/_astro/`. Fonts live in `/fonts/`.
 
