@@ -317,7 +317,6 @@ export const otherProjects = [
   { title: 'CyberPractice', year: 2024, cats: ['Security'], summary: 'A practice image with planted vulnerabilities, scored by the Aeacus engine.', stack: ['Aeacus', 'Linux'], href: gh('CyberPractice') },
   { title: 'Servers', year: 2023, cats: ['Infrastructure'], summary: 'Ansible playbooks for fleet updates and service deployment.', stack: ['Ansible'], href: gh('Servers') },
   { title: 'Amazon price tracker', year: 2024, cats: ['Software and AI'], summary: 'Scrapes product prices into a JSON log.', stack: ['Python', 'Selenium'] },
-  { title: 'Prediction modeling', year: 2026, cats: ['Software and AI'], summary: 'A team bookings-prediction competition and loan-default classifiers.', stack: ['R', 'Random forests', 'Boosted trees'] },
   { title: 'Agile class project', year: 2026, cats: ['Software and AI'], summary: 'Team web prototype. I built the homepage and worked from a Jira backlog.', stack: ['HTML', 'CSS', 'Jira'] },
 ];
 
